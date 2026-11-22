@@ -1,3 +1,5 @@
+from collections import Counter
+
 def common_subsequence(first_part, second_part, third_part):
     first_length = len(first_part)
     second_length = len(second_part)
@@ -59,14 +61,31 @@ def common_subsequence(first_part, second_part, third_part):
 
     return "".join(reversed(common_letters))
 
-
 def longest_cubic_subsequence(sequence):
+    character_counts = Counter(sequence)
+
+    # A character must appear at least three times to be useful.
+    sequence = "".join(
+        character
+        for character in sequence
+        if character_counts[character] >= 3
+    )
+
     best_block = ""
     sequence_length = len(sequence)
 
-    # Try every way to split the sequence into three nonempty parts.
     for first_cut in range(1, sequence_length - 1):
         for second_cut in range(first_cut + 1, sequence_length):
+            shortest_part_length = min(
+                first_cut,
+                second_cut - first_cut,
+                sequence_length - second_cut,
+            )
+
+            # This split cannot produce a longer block.
+            if shortest_part_length <= len(best_block):
+                continue
+
             block = common_subsequence(
                 sequence[:first_cut],
                 sequence[first_cut:second_cut],
@@ -77,7 +96,6 @@ def longest_cubic_subsequence(sequence):
                 best_block = block
 
     return best_block * 3
-
 
 if __name__ == "__main__":
     sequence = input("Enter a sequence: ")
