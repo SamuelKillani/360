@@ -8,7 +8,7 @@ def common_subsequence(first_part, second_part, third_part):
         for _ in range(first_length + 1)
     ]
 
-    # Find the longest common length for each set
+    # Find the longest common length for each set of prefixes.
     for first_index in range(1, first_length + 1):
         for second_index in range(1, second_length + 1):
             for third_index in range(1, third_length + 1):
@@ -28,7 +28,7 @@ def common_subsequence(first_part, second_part, third_part):
                         length_table[first_index][second_index][third_index - 1],
                     )
 
-    # Walk back to get the common subsequence
+    # Walk backwards to recover the common subsequence.
     common_letters = []
     first_index = first_length
     second_index = second_length
@@ -58,3 +58,30 @@ def common_subsequence(first_part, second_part, third_part):
             third_index -= 1
 
     return "".join(reversed(common_letters))
+
+
+def longest_cubic_subsequence(sequence):
+    best_block = ""
+    sequence_length = len(sequence)
+
+    # Try every way to split the sequence into three nonempty parts.
+    for first_cut in range(1, sequence_length - 1):
+        for second_cut in range(first_cut + 1, sequence_length):
+            block = common_subsequence(
+                sequence[:first_cut],
+                sequence[first_cut:second_cut],
+                sequence[second_cut:],
+            )
+
+            if len(block) > len(best_block):
+                best_block = block
+
+    return best_block * 3
+
+
+if __name__ == "__main__":
+    sequence = input("Enter a sequence: ")
+    result = longest_cubic_subsequence(sequence)
+
+    print("Longest cubic subsequence:", result)
+    print("Length:", len(result))
