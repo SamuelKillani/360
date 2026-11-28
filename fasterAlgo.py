@@ -1,5 +1,6 @@
 from collections import Counter
 
+
 def common_subsequence(first_part, second_part, third_part):
     first_length = len(first_part)
     second_length = len(second_part)
@@ -10,7 +11,7 @@ def common_subsequence(first_part, second_part, third_part):
         for _ in range(first_length + 1)
     ]
 
-    # Find the longest common length for each set of prefixes.
+    # find the longest common length for each set of prefixs
     for first_index in range(1, first_length + 1):
         for second_index in range(1, second_length + 1):
             for third_index in range(1, third_length + 1):
@@ -30,7 +31,7 @@ def common_subsequence(first_part, second_part, third_part):
                         length_table[first_index][second_index][third_index - 1],
                     )
 
-    # Walk backwards to recover the common subsequence.
+    # move backwards to recover the common subsequence
     common_letters = []
     first_index = first_length
     second_index = second_length
@@ -61,10 +62,19 @@ def common_subsequence(first_part, second_part, third_part):
 
     return "".join(reversed(common_letters))
 
+
 def longest_cubic_subsequence(sequence):
+    # new experiment check the whole input is already a longest answer if it is a cube
+    sequence_length = len(sequence)
+    if sequence_length % 3 == 0:
+        block_length = sequence_length // 3
+        first_block = sequence[:block_length]
+        if sequence == first_block * 3:
+            return sequence
+
     character_counts = Counter(sequence)
 
-    # A character must appear at least three times to be useful.
+    # a character must appear at least three times to be useful
     sequence = "".join(
         character
         for character in sequence
@@ -82,7 +92,7 @@ def longest_cubic_subsequence(sequence):
                 sequence_length - second_cut,
             )
 
-            # This split cannot produce a longer block.
+            # this split cannot produce a longer block
             if shortest_part_length <= len(best_block):
                 continue
 
@@ -97,9 +107,10 @@ def longest_cubic_subsequence(sequence):
 
     return best_block * 3
 
+
 if __name__ == "__main__":
-    sequence = input("Enter a sequence: ")
+    sequence = input("enter a sequence: ")
     result = longest_cubic_subsequence(sequence)
 
-    print("Longest cubic subsequence:", result)
-    print("Length:", len(result))
+    print("longest cubic subsequence:", result)
+    print("length:", len(result))
